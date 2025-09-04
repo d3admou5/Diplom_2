@@ -1,7 +1,6 @@
 import pytest
-import requests
-from data.config_urls import Urls
 from helpers.user_generator import DataGenerator
+from methods.user_methods import UserMethods
 
 @pytest.fixture
 def delete_user():
@@ -9,16 +8,17 @@ def delete_user():
     tokens_to_delete = []
     yield tokens_to_delete
     for token in tokens_to_delete:
-        headers = {**Urls.HEADERS, "Authorization": token}
-        requests.delete(Urls.DELETE_USER, headers=headers)
+        UserMethods.delete_user(token)
 
-@pytest.fixture
-def create_user(delete_user):
-    """
-    Фикстура создаёт нового пользователя и добавляет его токен в delete_user.
-    """
-    user_data = DataGenerator.generate_user()
-    response = requests.post(Urls.CREATE_USER, json=user_data, headers=Urls.HEADERS)
-    token = response.json()["accessToken"]
-    delete_user.append(token)  # пользователь будет удалён после теста
-    return user_data, token
+@pytest.fixture(scope='function')
+def create_and_delete_user():
+    """Фикстура для создания пользователя перед тестом и его удаления после"""
+    user_body = DataGenerator.generate_user()
+    email = user_body['email']
+    password = user_body['password']
+    response_create = UserMethods.create_user(user_body)
+    response_create.raise_for_status()
+    token = response_create.json().get('accessToken')
+    yield email, password
+    if token:
+        UserMethods.delete_user(token)
