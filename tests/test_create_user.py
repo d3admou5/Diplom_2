@@ -1,6 +1,6 @@
 import pytest
 from helpers.user_generator import DataGenerator
-from data.error_messages import USER_ALREADY_EXISTS, REQUIRED_FIELDS_ERROR
+from data.error_messages import ErrorMessages
 from methods.user_methods import UserMethods
 
 
@@ -22,7 +22,7 @@ class TestCreateUser:
         delete_user.append(first_response.json()["accessToken"])
 
         response = UserMethods.create_user(user_data)
-        assert response.status_code == 403 and USER_ALREADY_EXISTS in response.text
+        assert response.status_code == 403 and ErrorMessages.USER_ALREADY_EXISTS in response.text
 
     @pytest.mark.parametrize("missing_field", ["email", "password", "name"])
     def test_create_user_without_required_field(self, missing_field, delete_user):
@@ -30,4 +30,4 @@ class TestCreateUser:
         user_data = DataGenerator.generate_user()
         user_data[missing_field] = ""
         response = UserMethods.create_user(user_data)
-        assert response.status_code == 403 and REQUIRED_FIELDS_ERROR in response.text
+        assert response.status_code == 403 and ErrorMessages.REQUIRED_FIELDS_ERROR in response.text

@@ -1,5 +1,5 @@
 import pytest
-from data.error_messages import INVALID_CREDENTIALS
+from data.error_messages import ErrorMessages
 from methods.user_methods import UserMethods
 
 class TestUserLogin:
@@ -21,4 +21,4 @@ class TestUserLogin:
         """Вход с неверным логином или паролем"""
         response = UserMethods.login_user(email, password)
         assert response.status_code == 401
-        assert INVALID_CREDENTIALS in response.text
+        assert ErrorMessages.INVALID_CREDENTIALS in response.text
