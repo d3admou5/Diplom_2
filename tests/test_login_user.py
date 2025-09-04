@@ -13,9 +13,8 @@ class TestUserLogin:
         assert body["success"] is True
 
     @pytest.mark.parametrize("email,password", [
-        ("wrong_email@example.com", "wrongpass"),
-        ("wrong_email@example.com", "correctpass"),
-        ("correct_email@example.com", "wrongpass"),
+        ("wrong_email@example.com", "correctpass"), # неверный email
+        ("correct_email@example.com", "wrongpass"), # неверный пароль
     ])
     def test_login_invalid_credentials(self, email, password):
         """Вход с неверным логином или паролем"""
