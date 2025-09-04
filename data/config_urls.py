@@ -6,3 +6,5 @@ class Urls:
     DELETE_USER = f"{BASE_URL}/api/auth/user"
     CREATE_ORDER = f"{BASE_URL}/api/orders"
     GET_ORDERS = f"{BASE_URL}/api/orders"
+
+    HEADERS = {"Content-Type": "application/json"}
