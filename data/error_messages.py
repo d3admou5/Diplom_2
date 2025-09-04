@@ -1,5 +1,3 @@
-# error_messages.py
-
 class ErrorMessages:
     # Пользователи
     USER_CREATION_SUCCESS = "User created successfully"
