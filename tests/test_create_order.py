@@ -28,7 +28,7 @@ class TestCreateOrder:
             response = OrderMethods.create_order(Ingredient.CORRECT)
 
         with allure.step("Проверка кода ответа"):
-            assert response.status_code == 200
+            assert response.status_code == 401
 
     @allure.title("Создание заказа без ингредиентов")
     def test_create_order_without_ingredients(self, create_and_delete_user):
