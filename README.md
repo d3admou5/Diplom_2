@@ -1,4 +1,4 @@
-## Проект - 2. Задание 2. Автотесты для API
+## Проект - 2. Задание 2. API автотесты
 
 ---
 #### Протестируй эндпоинты API для [Stellar Burgers](https://stellarburgers.nomoreparties.site/).
